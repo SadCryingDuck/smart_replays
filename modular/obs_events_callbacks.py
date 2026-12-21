@@ -27,7 +27,9 @@ import traceback
 
 
 def on_scene_changed_callback(event):
-    if event is not obs.OBS_FRONTEND_EVENT_SCENE_CHANGED:
+    if event not in (obs.OBS_FRONTEND_EVENT_SCENE_CHANGED,
+                     obs.OBS_FRONTEND_EVENT_FINISHED_LOADING,
+                     obs.OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGED):
         return
 
     try:

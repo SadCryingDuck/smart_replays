@@ -1730,7 +1730,9 @@ def save_buffer_with_force_mode(mode: ClipNamingModes):
 
 # -------------------- obs_events_callbacks.py --------------------
 def on_scene_changed_callback(event):
-    if event is not obs.OBS_FRONTEND_EVENT_SCENE_CHANGED:
+    if event not in (obs.OBS_FRONTEND_EVENT_SCENE_CHANGED,
+                     obs.OBS_FRONTEND_EVENT_FINISHED_LOADING,
+                     obs.OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGED):
         return
 
     try:
@@ -1974,7 +1976,8 @@ def script_load(script_settings):
         log.debug(traceback.format_exc())
 
     try:
-        VARIABLES.current_scene_name = get_current_scene_name()
+        if obs.obs_frontend_get_scene_names():
+            VARIABLES.current_scene_name = get_current_scene_name()
     except Exception:
         log.debug(traceback.format_exc())
 
